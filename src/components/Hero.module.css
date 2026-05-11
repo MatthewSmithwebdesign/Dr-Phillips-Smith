@@ -38,14 +38,16 @@
   font-size: 1.375rem;
   font-weight: 400;
   margin-bottom: 1rem;
-  opacity: 0.9;
+  color: var(--color-secondary);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
 .tagline {
   font-size: 1.25rem;
-  opacity: 0.8;
   max-width: 500px;
   margin-bottom: 2rem;
+  color: var(--color-secondary);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
 .buttons {
