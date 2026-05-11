@@ -20,22 +20,22 @@ interface Profile {
 
 export default function About({ profile }: { profile: Profile }) {
   return (
-    <section className={styles.about} id="about">
+    <section className={styles.about} id="about" aria-label="About me">
       <div className={styles.container}>
         <h2 className="section-title">About Me</h2>
-        
+
         <div className={styles.content}>
           <div className={styles.imageSection}>
             <div className={styles.imageWrapper}>
               <Image
                 src={profile.heroImage || '/images/hero.jpg'}
-                alt={profile.name}
+                alt={`Portrait of ${profile.name}`}
                 fill
                 className={styles.image}
               />
             </div>
           </div>
-          
+
           <div className={styles.bioSection}>
             {Array.isArray(profile.bio) ? (
               profile.bio.map((paragraph, i) => (
@@ -44,7 +44,7 @@ export default function About({ profile }: { profile: Profile }) {
             ) : (
               <p className={styles.bio}>{profile.bio}</p>
             )}
-            
+
             <div className={styles.education}>
               <h3>Education</h3>
               <div className={styles.timeline}>
@@ -59,7 +59,7 @@ export default function About({ profile }: { profile: Profile }) {
                 ))}
               </div>
             </div>
-            
+
             <div className={styles.interests}>
               <h3>Research Interests</h3>
               <div className={styles.tags}>

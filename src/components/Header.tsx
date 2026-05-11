@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import styles from './Header.module.css';
 
@@ -11,6 +11,8 @@ interface HeaderProps {
 export default function Header({ name = "Dr. Halima Phillips-Smith" }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,26 +22,50 @@ export default function Header({ name = "Dr. Halima Phillips-Smith" }: HeaderPro
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
       <div className={styles.container}>
         <Link href="/" className={styles.logo}>
           {name}
         </Link>
-        
-        <button 
-          className={styles.menuToggle} 
+
+        <button
+          ref={toggleRef}
+          className={styles.menuToggle}
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          aria-controls="primary-nav"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
         >
           <span className={`${styles.hamburger} ${menuOpen ? styles.open : ''}`}></span>
         </button>
 
-        <nav className={`${styles.nav} ${menuOpen ? styles.navOpen : ''}`}>
-          <Link href="#about" onClick={() => setMenuOpen(false)}>About</Link>
-          <Link href="#community" onClick={() => setMenuOpen(false)}>Community</Link>
-          <Link href="#publications" onClick={() => setMenuOpen(false)}>Publications</Link>
-          <Link href="#contact" onClick={() => setMenuOpen(false)}>Contact</Link>
+        <nav
+          id="primary-nav"
+          ref={navRef}
+          className={`${styles.nav} ${menuOpen ? styles.navOpen : ''}`}
+          aria-label="Primary navigation"
+        >
+          <Link href="#about" onClick={closeMenu}>About</Link>
+          <Link href="#community" onClick={closeMenu}>Community</Link>
+          <Link href="#certifications" onClick={closeMenu}>Certifications</Link>
+          <Link href="#contact" onClick={closeMenu}>Contact</Link>
         </nav>
       </div>
     </header>

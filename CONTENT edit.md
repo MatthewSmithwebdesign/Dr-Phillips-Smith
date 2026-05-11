@@ -4,13 +4,11 @@ You don't need to know code! Just edit this file and the site updates automatica
 
 ## Quick Steps:
 
-1. **Go to**: https://github.com/YOUR_USERNAME/lema
-2. **Click** on `src/data/content.json`
-3. **Click** the pencil icon to edit
-4. **Make your changes** (see examples below)
-5. **Click** "Commit changes"
+1.  **Go to**: `src/data/content.json` in this project
+2.  **Edit** the JSON fields (see examples below)
+3.  **Commit and push** your changes
 
-That's it! The site will update in about a minute.
+That's it! The site will update automatically.
 
 ---
 
@@ -19,37 +17,21 @@ That's it! The site will update in about a minute.
 ### Your Name & Title
 ```json
 "name": "Dr. Jane Smith",
-"title": "Associate Professor",
-"institution": "Department of Psychology",
+"title": "Program Manager, Mass Sheltering"
 ```
 
 ### Your Tagline
 ```json
-"tagline": "Researching how children learn and develop",
+"tagline": "Connecting disaster science to frontline action..."
 ```
 
 ### Your Email
 ```json
-"email": "jane.smith@university.edu",
+"email": "your.email@example.com",
 ```
 
 ### Your Bio
-```json
-"bio": "Write your full bio here. Tell people about your journey, 
-your research, and what makes your work special.",
-```
-
-### Publications
-```json
-{
-  "id": 1,
-  "title": "Your Paper Title",
-  "journal": "Journal Name", 
-  "year": "2024",
-  "abstract": "Brief summary of the paper...",
-  "url": "https://doi.org/..."
-}
-```
+Edit the `"bio"` array — each entry is a paragraph.
 
 ### Community Work
 ```json
@@ -65,12 +47,8 @@ your research, and what makes your work special.",
 
 ## Adding Photos:
 
-1. Go to https://github.com/YOUR_USERNAME/lema/tree/main/public/images
-2. Click "Add file → Upload files"
-3. Drag & drop your photos
-4. Commit
-
-Then update the JSON to point to your new image (e.g., `/images/my-photo.jpg`)
+1.  Place images in `public/images/`
+2.  Update the JSON to point to your new image (e.g., `"/images/my-photo.jpg"`)
 
 ---
 
