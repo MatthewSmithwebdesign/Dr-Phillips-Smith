@@ -13,6 +13,7 @@ interface Profile {
   education: Education[];
   researchInterests: string[];
   heroImage?: string;
+  aboutImage?: string;
   title?: string;
   institution?: string;
   tagline?: string;
@@ -28,7 +29,7 @@ export default function About({ profile }: { profile: Profile }) {
           <div className={styles.imageSection}>
             <div className={styles.imageWrapper}>
               <Image
-                src={profile.heroImage || '/images/hero.jpg'}
+                src={profile.aboutImage || profile.heroImage || '/images/hero.jpg'}
                 alt={`Portrait of ${profile.name}`}
                 fill
                 className={styles.image}
