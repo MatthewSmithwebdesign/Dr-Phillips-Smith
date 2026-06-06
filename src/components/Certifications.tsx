@@ -19,7 +19,7 @@ export default function Certifications({ certifications }: { certifications: Cer
   const remaining = certifications.length - INITIAL_SHOWN;
 
   return (
-    <section className={styles.certifications} id="certifications">
+    <section className={styles.certifications} id="certifications" aria-label="Professional certifications">
       <div className={styles.container}>
         <h2 className="section-title">Certifications</h2>
         

@@ -81,7 +81,8 @@
       { "id": 61, "name": "IS-29: Public Information Officer Awareness", "issuer": "FEMA", "year": "2015" },
       { "id": 62, "name": "IS-700: NIMS", "issuer": "FEMA", "year": "2015" }
     ],
-    "heroImage": "/images/halima-hero.jpeg",
+    "heroImage": "/images/Lema.JPG",
+    "aboutImage": "/images/halima-hero.jpeg",
     "researchInterests": [
       "Emergency Preparedness",
       "Disaster Response & Recovery",
